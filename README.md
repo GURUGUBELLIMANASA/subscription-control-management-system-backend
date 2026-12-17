@@ -1,7 +1,7 @@
 # Subscription Control Management System – Backend
 
 ## About
-This project is a backend REST API for managing subscription plans and user subscriptions.
+This project is a backend REST API for managing   subscription plans and user subscriptions.
 
 ## Technologies Used
 - Node.js
