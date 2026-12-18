@@ -5,21 +5,22 @@ const Plan = require("../models/Plan");
 const createPlan = async (planData) => {
     const { name, description, price, duration } = planData;
 
-    const plan = await Plan.create({
+    return await Plan.create({
         name,
         description,
         price,
         duration
     });
-
-    return plan;
 };
 
-// Get all active plans
+// Get all active plans (for users)
 const getAllPlans = async () => {
-    const plans = await Plan.find({ isActive: true });
+    return await Plan.find({ isActive: true });
+};
 
-    return plans;
+// Get all plans (for admin)
+const getAllAdminPlans = async () => {
+    return await Plan.find();
 };
 
 // Update a plan
@@ -52,9 +53,26 @@ const deactivatePlan = async (planId) => {
     return plan;
 };
 
+// Reactivate a plan
+const reactivatePlan = async (planId) => {
+    const plan = await Plan.findByIdAndUpdate(
+        planId,
+        { isActive: true },
+        { new: true }
+    );
+
+    if (!plan) {
+        throw new Error("Plan not found");
+    }
+
+    return plan;
+};
+
 module.exports = {
     createPlan,
     getAllPlans,
+    getAllAdminPlans,
     updatePlan,
-    deactivatePlan
+    deactivatePlan,
+    reactivatePlan
 };
